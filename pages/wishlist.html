@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saved Wishlist — HabeshaCart</title>
+  <meta name="description" content="View your saved Ethiopian marketplace favorites on HabeshaCart and move items directly to your shopping cart.">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="wishlist">
+  <div id="hc-header-host"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container" style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px;">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Wishlist</span>
+          </nav>
+          <h1 class="page-hero__title">Your Saved Wishlist</h1>
+          <p class="page-hero__subtitle">Keep track of your favorite Ethiopian crafts, apparel, and electronics saved locally in your browser.</p>
+        </div>
+        <div id="hc-wishlist-actions" style="display:none; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn--primary" id="hc-move-all-cart">Move All to Cart</button>
+          <a href="./shop.html" class="btn btn--outline">Continue Shopping</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" id="hc-wishlist-container"></div>
+    </section>
+
+    <section class="section section--alt" id="hc-recent-section" style="display:none;">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <span class="section__eyebrow">Recently Viewed</span>
+            <h2 class="section__title">Items You Inspected</h2>
+          </div>
+          <button type="button" class="btn btn--outline btn--sm" id="hc-clear-recent">Clear History</button>
+        </div>
+        <div class="products-grid" id="hc-recent-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="hc-footer-host"></div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>
+

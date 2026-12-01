@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; Support — HabeshaCart</title>
+  <meta name="description" content="Get in touch with HabeshaCart customer support in Addis Ababa or review answers to common marketplace questions.">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="contact">
+  <div id="hc-header-host"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Contact &amp; Support</span>
+        </nav>
+        <h1 class="page-hero__title">We're Here to Help</h1>
+        <p class="page-hero__subtitle">Reach our Addis Ababa marketplace support desk or browse frequently asked questions below.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:32px; align-items:start;">
+        <!-- Contact Form -->
+        <div style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:26px;">
+          <h2 style="font-family:var(--font-display); font-size:1.5rem; margin-bottom:6px;">Send Us a Message</h2>
+          <p style="font-size:0.86rem; color:var(--color-text-muted); margin-bottom:18px;">
+            Frontend demonstration form — validates your input locally and displays confirmation.
+          </p>
+
+          <form id="hc-contact-form" novalidate style="display:flex; flex-direction:column; gap:14px;">
+            <div class="field">
+              <label class="field__label" for="ct-name">Full Name</label>
+              <input class="input" id="ct-name" type="text" placeholder="Your full name">
+              <span class="field__error" id="ct-name-err"></span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="ct-email">Email Address</label>
+              <input class="input" id="ct-email" type="email" placeholder="you@example.com">
+              <span class="field__error" id="ct-email-err"></span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="ct-subject">Subject</label>
+              <input class="input" id="ct-subject" type="text" placeholder="Order inquiry, seller onboarding, etc.">
+              <span class="field__error" id="ct-subject-err"></span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="ct-message">Message</label>
+              <textarea class="textarea" id="ct-message" rows="4" placeholder="How can our team assist you?"></textarea>
+              <span class="field__error" id="ct-message-err"></span>
+            </div>
+            <button type="submit" class="btn btn--primary">Send Message</button>
+            <p id="hc-contact-feedback" style="font-size:0.86rem; min-height:20px;" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <!-- Support Details & FAQ -->
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <div style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:24px;">
+            <h2 style="font-family:var(--font-display); font-size:1.35rem; margin-bottom:14px;">Addis Ababa Support Desk</h2>
+            <div style="display:flex; flex-direction:column; gap:12px; font-size:0.92rem; color:var(--color-text-subtle);">
+              <div><strong>Address:</strong> Bole Medhanialem, Cameroon St, Addis Ababa, Ethiopia</div>
+              <div><strong>Phone:</strong> +251 11 667 8900 / +251 91 100 4500</div>
+              <div><strong>Email:</strong> support@habeshacart.et</div>
+              <div><strong>Hours:</strong> Monday – Saturday, 8:30 AM – 6:30 PM (EAT)</div>
+            </div>
+          </div>
+
+          <div>
+            <h2 style="font-family:var(--font-display); font-size:1.35rem; margin-bottom:12px;">Frequently Asked Questions</h2>
+
+            <div class="accordion-item is-open">
+              <button type="button" class="accordion-trigger" aria-expanded="true">
+                <span>How does delivery work in Addis Ababa and regional cities?</span>
+                <span>+</span>
+              </button>
+              <div class="accordion-content">
+                Orders over 5,000 ETB qualify for free standard delivery in Addis Ababa. Orders under 5,000 ETB carry a flat 180 ETB Addis fee, with regional courier options calculated during checkout.
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span>Are Telebirr and CBE Birr payments live right now?</span>
+                <span>+</span>
+              </button>
+              <div class="accordion-content">
+                This release is a frontend-only commercial demonstration. Checkout supports Cash on Delivery, Bank Transfer, Telebirr, and CBE Birr as simulated flows without processing real money.
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span>How can an Ethiopian seller list products on HabeshaCart?</span>
+                <span>+</span>
+              </button>
+              <div class="accordion-content">
+                Local makers, fashion studios, and electronics retailers can send an inquiry via the form on this page. Our merchant team verifies business registration and product quality prior to onboarding.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="hc-footer-host"></div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>
+
