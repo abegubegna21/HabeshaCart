@@ -27,7 +27,6 @@ import {
   hasPermission,
   loginUser,
   logoutUser,
-  quickDemoLogin,
   registerUser,
   submitProductReview,
 } from './roles.js';
@@ -59,6 +58,7 @@ import { initShopPage } from './filters.js';
 import { getDemoOrders, openCheckoutModal } from './checkout.js';
 import {
   FREE_DELIVERY_THRESHOLD,
+  applyDynamicVisuals,
   debounce,
   escapeHTML,
   formatETB,
@@ -135,7 +135,7 @@ function injectShell() {
     headerHost.innerHTML = `
       <header class="site-header" id="hc-site-header">
         <div class="container navbar">
-          <div style="display:flex; align-items:center; gap:10px;">
+          <div class="flex-row gap-12">
             <button type="button" class="icon-btn mobile-menu-btn" id="hc-mobile-menu-open" aria-label="Open navigation menu">
               ${icon('menu', 21)}
             </button>
@@ -172,11 +172,13 @@ function injectShell() {
               ${icon('bag', 18)}
               <span class="icon-btn__badge is-empty" data-cart-count>0</span>
             </button>
-            <button type="button" class="btn btn--outline btn--sm role-workspace-btn" id="hc-portal-btn" style="display:none;"></button>
-            <button type="button" class="account-pill-btn" id="hc-account-open" aria-label="User account and role" title="Account & Role">
-              ${icon('user', 16)}
-              <span id="hc-role-pill" class="role-pill role-pill--guest">Guest</span>
-            </button>
+            <button type="button" class="btn btn--outline btn--sm role-workspace-btn is-hidden" id="hc-portal-btn"></button>
+            <div class="account-menu-wrap" id="hc-account-menu-wrap">
+              <button type="button" class="icon-btn" id="hc-account-open" aria-label="Account" aria-expanded="false" aria-haspopup="true" title="Account">
+                ${icon('user', 18)}
+              </button>
+              <div class="account-dropdown" id="hc-account-dropdown" aria-hidden="true"></div>
+            </div>
             <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle color theme">
               ${icon('moon', 18)}
             </button>
@@ -188,7 +190,7 @@ function injectShell() {
             <form class="search-overlay__form" id="hc-global-search-form">
               ${icon('search', 18)}
               <input type="search" class="search-overlay__input" id="hc-global-search-input"
-                     placeholder="Search Habesha Kemis, coffee sets, leather shoes, electronics..." autocomplete="off">
+                     autocomplete="off">
               <button type="submit" class="btn btn--primary btn--sm">Search</button>
               <button type="button" class="icon-btn" id="hc-search-close" aria-label="Close search">
                 ${icon('x', 18)}
@@ -223,7 +225,7 @@ function injectShell() {
             </a>
           </nav>
           <div class="mobile-nav__footer">
-            <button type="button" class="btn btn--outline btn--full" id="hc-mobile-portal-btn" style="display:none;"></button>
+            <button type="button" class="btn btn--outline btn--full is-hidden" id="hc-mobile-portal-btn"></button>
             <button type="button" class="btn btn--primary btn--full" id="hc-mobile-account-btn">Account &amp; Role</button>
             <button type="button" class="btn btn--outline btn--full" data-theme-toggle-text>Toggle Dark / Light Mode</button>
           </div>
@@ -290,13 +292,13 @@ function injectShell() {
 
             <div>
               <h3 class="footer-heading">Stay Updated</h3>
-              <p style="font-size:0.86rem; color:var(--color-pro-muted);">
+              <p class="text-sm text-pro-muted">
                 Receive new artisan drops, Addis seasonal offers, and flash deal alerts.
               </p>
               <form class="newsletter-form" id="hc-newsletter-form" novalidate>
                 <div class="newsletter-form__row">
                   <label for="hc-newsletter-email" class="sr-only">Email address</label>
-                  <input type="email" id="hc-newsletter-email" class="newsletter-form__input" placeholder="Enter your email">
+                  <input type="email" id="hc-newsletter-email" class="newsletter-form__input">
                   <button type="submit" class="btn btn--primary btn--sm">Subscribe</button>
                 </div>
                 <p class="newsletter-form__msg" id="hc-newsletter-msg" aria-live="polite"></p>
@@ -354,8 +356,8 @@ function injectShell() {
         <aside class="drawer__panel">
           <div class="drawer__header">
             <h2 class="drawer__title">Shopping Bag</h2>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <button type="button" class="btn btn--ghost btn--sm" id="hc-clear-cart-header" style="display:none;">Clear</button>
+            <div class="flex-row gap-6">
+              <button type="button" class="btn btn--ghost btn--sm is-hidden" id="hc-clear-cart-header">Clear</button>
               <button type="button" class="icon-btn" data-close-cart aria-label="Close bag">${icon('x', 20)}</button>
             </div>
           </div>
@@ -375,11 +377,11 @@ function injectShell() {
 
       <!-- Product Comparison Floating Tray & Modal -->
       <div class="compare-tray" id="hc-compare-tray" aria-live="polite">
-        <span style="font-size:0.86rem; font-weight:600;">
+        <span class="text-sm fw-600">
           Compare (<span id="hc-compare-count">0</span>/4)
         </span>
         <button type="button" class="btn btn--primary btn--sm" id="hc-open-compare-modal">Compare Now</button>
-        <button type="button" class="icon-btn" style="width:30px;height:30px;" id="hc-clear-compare-tray" aria-label="Clear comparison">${icon('x', 15)}</button>
+        <button type="button" class="icon-btn icon-btn--md" id="hc-clear-compare-tray" aria-label="Clear comparison">${icon('x', 15)}</button>
       </div>
 
       <div class="modal" id="hc-compare-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Product comparison">
@@ -454,7 +456,7 @@ export function renderProductCard(product, options = {}) {
           <span>${product.stock} remaining</span>
         </div>
         <div class="stock-progress__track">
-          <div class="stock-progress__fill" style="width:${claimedPct}%"></div>
+          <div class="stock-progress__fill" data-width="${claimedPct}%"></div>
         </div>
       </div>
     `;
@@ -466,7 +468,7 @@ export function renderProductCard(product, options = {}) {
           .slice(0, 4)
           .map(
             (c) =>
-              `<span class="product-card__swatch-dot" style="background:${escapeHTML(c.hex)};" title="${escapeHTML(c.name)}"></span>`
+              `<span class="product-card__swatch-dot" data-bg="${escapeHTML(c.hex)}" title="${escapeHTML(c.name)}"></span>`
           )
           .join('')}</div>`
       : '';
@@ -492,7 +494,7 @@ export function renderProductCard(product, options = {}) {
             ${icon('eye', 15)}
           </button>
         </div>
-        <button type="button" style="width:100%; display:block;" data-quick-view="${product.id}" aria-label="View details for ${escapeHTML(product.name)}">
+        <button type="button" class="btn-block-media" data-quick-view="${product.id}" aria-label="View details for ${escapeHTML(product.name)}">
           ${renderMediaFrame({
             image: product.image,
             alt: product.name,
@@ -580,8 +582,8 @@ export function openProductModal(productId) {
           })}
         </div>
 
-        <div style="display:flex; flex-direction:column; gap:14px;">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+        <div class="flex-col gap-14">
+          <div class="flex-row gap-8">
             <span class="badge badge--gold">${escapeHTML(liveCat?.name || '')}</span>
             ${liveDiscount > 0 ? `<span class="badge badge--discount">Save ${liveDiscount}%</span>` : ''}
             ${
@@ -591,37 +593,37 @@ export function openProductModal(productId) {
             }
           </div>
 
-          <h2 style="font-size:1.65rem; font-weight:700; letter-spacing:-0.025em; line-height:1.18;">${escapeHTML(liveProduct.name)}</h2>
+          <h2 class="pm-title">${escapeHTML(liveProduct.name)}</h2>
 
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-size:0.86rem; color:var(--color-text-muted);">
+          <div class="flex-row gap-8 text-sm text-muted">
             ${renderStars(liveProduct.rating)}
             <span><strong>${liveProduct.rating}</strong> (${liveProduct.reviewCount} reviews)</span>
             <span>·</span>
             <span>Sold by <strong>${escapeHTML(liveProduct.seller)}</strong> (${escapeHTML(liveProduct.originCity)})</span>
           </div>
 
-          <div style="display:flex; align-items:baseline; gap:12px;">
-            <span style="font-size:1.55rem; font-weight:700; color:var(--color-text);">${formatETB(liveProduct.price)}</span>
+          <div class="flex-row gap-12">
+            <span class="pm-price">${formatETB(liveProduct.price)}</span>
             ${
               liveProduct.previousPrice
-                ? `<span style="font-size:1rem; color:var(--color-text-muted); text-decoration:line-through;">${formatETB(liveProduct.previousPrice)}</span>`
+                ? `<span class="pm-old-price">${formatETB(liveProduct.previousPrice)}</span>`
                 : ''
             }
           </div>
 
-          <p style="font-size:0.93rem; color:var(--color-text-subtle);">${escapeHTML(liveProduct.description)}</p>
+          <p class="text-md text-subtle">${escapeHTML(liveProduct.description)}</p>
 
           ${
             liveProduct.colors.length > 0
               ? `
             <div>
-              <div class="field__label">Finish / Color: <span style="font-weight:400; color:var(--color-text-muted);">${escapeHTML(selectedColor)}</span></div>
+              <div class="field__label">Finish / Color: <span class="pm-option-value">${escapeHTML(selectedColor)}</span></div>
               <div class="swatch-group">
                 ${liveProduct.colors
                   .map(
                     (c) => `
                   <button type="button" class="swatch-btn ${selectedColor === c.name ? 'is-selected' : ''}" data-select-color="${escapeHTML(c.name)}">
-                    <span class="swatch-dot" style="background:${c.hex};"></span>
+                    <span class="swatch-dot" data-bg="${escapeHTML(c.hex)}"></span>
                     ${escapeHTML(c.name)}
                   </button>
                 `
@@ -637,7 +639,7 @@ export function openProductModal(productId) {
             liveProduct.sizes.length > 0
               ? `
             <div>
-              <div class="field__label">Option / Size: <span style="font-weight:400; color:var(--color-text-muted);">${escapeHTML(selectedSize)}</span></div>
+              <div class="field__label">Option / Size: <span class="pm-option-value">${escapeHTML(selectedSize)}</span></div>
               <div class="size-group">
                 ${liveProduct.sizes
                   .map(
@@ -654,13 +656,13 @@ export function openProductModal(productId) {
               : ''
           }
 
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:4px;">
+          <div class="flex-row gap-8 mt-4">
             <div class="qty-stepper" aria-label="Quantity">
               <button type="button" id="pm-qty-dec" aria-label="Decrease quantity">-</button>
               <span id="pm-qty-val">${quantity}</span>
               <button type="button" id="pm-qty-inc" aria-label="Increase quantity">+</button>
             </div>
-            <button type="button" class="btn btn--primary" id="pm-add-cart" style="flex:1; min-width:140px;" ${isOut ? 'disabled' : ''}>
+            <button type="button" class="btn btn--primary btn-flex-1" id="pm-add-cart" ${isOut ? 'disabled' : ''}>
               ${icon('bag', 16)} ${isOut ? 'Out of Stock' : 'Add to Bag'}
             </button>
             <button type="button" class="btn btn--ink" id="pm-buy-now" ${isOut ? 'disabled' : ''}>
@@ -668,8 +670,8 @@ export function openProductModal(productId) {
             </button>
           </div>
 
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-            <div style="display:flex; gap:8px;">
+          <div class="flex-between">
+            <div class="flex-row gap-8">
               <button type="button" class="btn btn--outline btn--sm" id="pm-toggle-wish" aria-label="Save to wishlist">
                 ${icon('heart', 15, '', wishlisted ? 'currentColor' : 'none')} ${wishlisted ? 'Saved' : 'Wishlist'}
               </button>
@@ -677,29 +679,29 @@ export function openProductModal(productId) {
                 ${icon('scale', 15)} ${compared ? 'In Compare' : 'Compare'}
               </button>
             </div>
-            <span style="font-size:0.78rem; color:var(--color-text-muted); display:inline-flex; align-items:center; gap:5px;">
+            <span class="flex-row gap-6 text-xs text-muted">
               ${icon('truck', 14)} ${freeShippingNote}
             </span>
           </div>
 
-          <div style="margin-top:6px; padding-top:14px; border-top:1px solid var(--color-border);">
-            <div class="field__label" style="margin-bottom:8px;">Product Highlights</div>
-            <ul style="display:grid; gap:6px; font-size:0.86rem; color:var(--color-text-subtle);">
+          <div class="pm-highlights">
+            <div class="field__label mb-8">Product Highlights</div>
+            <ul class="pm-features-list">
               ${(liveProduct.features || []).map((f) => `<li>• ${escapeHTML(f)}</li>`).join('')}
             </ul>
           </div>
 
           <div class="reviews-box">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-              <div class="field__label" style="margin:0;">Customer Reviews (${reviews.length})</div>
+            <div class="flex-between">
+              <div class="field__label m-0">Customer Reviews (${reviews.length})</div>
               <span class="role-pill role-pill--${escapeHTML(currentUser.role)}">${escapeHTML(ROLE_LABELS[currentUser.role] || 'Guest')}</span>
             </div>
             ${
               canReview
                 ? `
-              <form id="pm-review-form" style="display:flex; flex-direction:column; gap:8px;">
-                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-                  <label for="pm-review-rating" style="font-size:0.8rem; color:var(--color-text-muted);">Rating:</label>
+              <form id="pm-review-form" class="flex-col gap-8">
+                <div class="flex-row gap-8">
+                  <label for="pm-review-rating" class="text-xs text-muted">Rating:</label>
                   <select class="select select--compact" id="pm-review-rating">
                     <option value="5">5 ★ Excellent</option>
                     <option value="4">4 ★ Very Good</option>
@@ -708,40 +710,40 @@ export function openProductModal(productId) {
                     <option value="1">1 ★ Poor</option>
                   </select>
                 </div>
-                <div style="display:flex; gap:8px;">
-                  <input class="input" id="pm-review-comment" type="text" placeholder="Share your experience with this product..." required>
+                <div class="flex-row gap-8">
+                  <input class="input" id="pm-review-comment" type="text" required>
                   <button type="submit" class="btn btn--primary btn--sm">Post</button>
                 </div>
               </form>
             `
                 : `
-              <p style="font-size:0.8rem; color:var(--color-text-muted);">
+              <p class="text-xs text-muted">
                 ${
                   currentUser.loggedIn
                     ? 'Only Customer accounts can submit product reviews.'
-                    : 'Guest visitors can browse & view details. <button type="button" id="pm-signin-review" style="color:var(--color-primary); font-weight:600; text-decoration:underline;">Sign in as a Customer</button> to write a review.'
+                    : 'Guest visitors can browse & view details. <button type="button" id="pm-signin-review" class="link-inline-primary">Sign in as a Customer</button> to write a review.'
                 }
               </p>
             `
             }
             ${
               reviews.length > 0
-                ? `<div style="display:flex; flex-direction:column; gap:6px; max-height:140px; overflow-y:auto;">
+                ? `<div class="pm-reviews-scroll">
                     ${reviews
                       .map(
                         (r) => `
                       <div class="review-item">
-                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <div class="flex-between">
                           <strong>${escapeHTML(r.author)}</strong>
-                          <span style="color:var(--color-secondary); font-weight:700;">${'★'.repeat(r.rating)}</span>
+                          <span class="text-primary fw-700">${'★'.repeat(r.rating)}</span>
                         </div>
-                        <p style="color:var(--color-text-subtle); margin-top:2px;">${escapeHTML(r.comment)}</p>
+                        <p class="text-subtle mt-4">${escapeHTML(r.comment)}</p>
                       </div>
                     `
                       )
                       .join('')}
                   </div>`
-                : `<p style="font-size:0.79rem; color:var(--color-text-muted);">No customer reviews added yet — be the first Customer to review!</p>`
+                : `<p class="text-xs text-muted">No customer reviews added yet — be the first Customer to review!</p>`
             }
           </div>
         </div>
@@ -828,22 +830,11 @@ function openAccountModal(options = {}) {
 
   let activeTab = options.tab || 'login';
   let registerRole = options.role === ROLES.SELLER ? ROLES.SELLER : ROLES.CUSTOMER;
+  const sellerOnly = Boolean(options.sellerOnly);
   let formErrors = {};
 
   function renderAccount() {
     const user = getCurrentUser();
-
-    const quickRoleBar = `
-      <div style="margin-bottom:14px;">
-        <div class="field__label" style="margin-bottom:6px;">Switch Demo Actor (Role-Based Access)</div>
-        <div class="role-switcher-grid">
-          <button type="button" class="role-switch-btn ${user.role === ROLES.GUEST ? 'is-active' : ''}" data-quick-role="guest">Guest</button>
-          <button type="button" class="role-switch-btn ${user.role === ROLES.CUSTOMER ? 'is-active' : ''}" data-quick-role="customer">Customer</button>
-          <button type="button" class="role-switch-btn ${user.role === ROLES.SELLER ? 'is-active' : ''}" data-quick-role="seller">Seller</button>
-          <button type="button" class="role-switch-btn ${user.role === ROLES.ADMIN ? 'is-active' : ''}" data-quick-role="admin">Admin</button>
-        </div>
-      </div>
-    `;
 
     if (user.loggedIn) {
       const roleLabel = ROLE_LABELS[user.role] || 'Customer';
@@ -853,38 +844,38 @@ function openAccountModal(options = {}) {
         const orders = getCustomerOrders(user);
         const wishCount = getWishlist().length;
         rolePanelHTML = `
-          <div style="padding:10px 12px; border-radius:var(--radius-xs); background:var(--color-primary-soft); font-size:0.8rem; margin-bottom:12px;">
+          <div class="role-banner role-banner--customer">
             <strong>Customer Access:</strong> Browse &amp; search products, add to cart, place orders, pay, and review products.
           </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
-            <div style="padding:12px; border-radius:var(--radius-sm); background:var(--color-bg); border:1px solid var(--color-border);">
-              <div style="font-size:0.75rem; color:var(--color-text-muted);">My Orders</div>
-              <strong style="font-size:1.2rem;">${orders.length}</strong>
+          <div class="acc-stats-grid">
+            <div class="acc-stat-box">
+              <div class="text-xs text-muted">My Orders</div>
+              <strong class="acc-stat-val">${orders.length}</strong>
             </div>
-            <div style="padding:12px; border-radius:var(--radius-sm); background:var(--color-bg); border:1px solid var(--color-border);">
-              <div style="font-size:0.75rem; color:var(--color-text-muted);">Saved Wishlist</div>
-              <strong style="font-size:1.2rem;">${wishCount}</strong>
+            <div class="acc-stat-box">
+              <div class="text-xs text-muted">Saved Wishlist</div>
+              <strong class="acc-stat-val">${wishCount}</strong>
             </div>
           </div>
-          <h3 style="font-size:0.92rem; font-weight:600; margin-bottom:8px;">My Order History</h3>
-          <div style="display:flex; flex-direction:column; gap:8px; max-height:220px; overflow-y:auto;">
+          <h3 class="text-md fw-600 mb-8">My Order History</h3>
+          <div class="acc-orders-scroll">
             ${
               orders.length === 0
-                ? `<p style="font-size:0.84rem; color:var(--color-text-muted);">No orders placed yet. Add items to your bag and check out!</p>`
+                ? `<p class="text-sm text-muted">No orders placed yet. Add items to your bag and check out!</p>`
                 : orders
                     .map(
                       (ord) => `
-              <div style="padding:10px 12px; border:1px solid var(--color-border); border-radius:var(--radius-sm); font-size:0.82rem; background:var(--color-bg);">
-                <div style="display:flex; justify-content:space-between; font-weight:600;">
+              <div class="acc-order-card">
+                <div class="flex-between fw-600">
                   <span>${escapeHTML(ord.orderId)}</span>
-                  <span style="color:var(--color-primary);">${formatETB(ord.total)}</span>
+                  <span class="text-primary">${formatETB(ord.total)}</span>
                 </div>
-                <div style="color:var(--color-text-muted); margin-top:3px;">
+                <div class="text-muted mt-4">
                   ${escapeHTML(ord.date)} · ${escapeHTML(ord.status)} · ${escapeHTML(ord.paymentMethod)}
                 </div>
                 ${
                   Array.isArray(ord.items) && ord.items.length > 0
-                    ? `<div style="margin-top:4px; font-size:0.76rem; color:var(--color-text-subtle);">
+                    ? `<div class="mt-4 text-xs text-subtle">
                         ${ord.items.map((it) => `${escapeHTML(it.name)} × ${it.quantity}`).join(', ')}
                       </div>`
                     : ''
@@ -901,17 +892,17 @@ function openAccountModal(options = {}) {
         const myProducts = getSellerProducts(user);
         const myOrders = getSellerOrders(user);
         rolePanelHTML = `
-          <div style="padding:10px 12px; border-radius:var(--radius-xs); background:var(--color-secondary-soft); font-size:0.8rem; margin-bottom:12px;">
+          <div class="role-banner role-banner--seller">
             <strong>Seller Access:</strong> Manage store, upload products &amp; images, set prices &amp; stock, and process customer orders.
           </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
-            <div style="padding:12px; border-radius:var(--radius-sm); background:var(--color-bg); border:1px solid var(--color-border);">
-              <div style="font-size:0.75rem; color:var(--color-text-muted);">Store Status</div>
-              <strong style="font-size:1rem; text-transform:capitalize;">${escapeHTML(store?.status || 'Not Created')}</strong>
+          <div class="acc-stats-grid">
+            <div class="acc-stat-box">
+              <div class="text-xs text-muted">Store Status</div>
+              <strong class="acc-stat-val">${escapeHTML(store?.status || 'Not Created')}</strong>
             </div>
-            <div style="padding:12px; border-radius:var(--radius-sm); background:var(--color-bg); border:1px solid var(--color-border);">
-              <div style="font-size:0.75rem; color:var(--color-text-muted);">Products / Orders</div>
-              <strong style="font-size:1.1rem;">${myProducts.length} / ${myOrders.length}</strong>
+            <div class="acc-stat-box">
+              <div class="text-xs text-muted">Products / Orders</div>
+              <strong class="acc-stat-val">${myProducts.length} / ${myOrders.length}</strong>
             </div>
           </div>
           <button type="button" class="btn btn--primary btn--full" id="hc-acc-open-seller">Open Seller Studio</button>
@@ -922,17 +913,17 @@ function openAccountModal(options = {}) {
         const pendingCount =
           stores.filter((s) => s.status === 'pending').length + (report?.pendingProducts || 0);
         rolePanelHTML = `
-          <div style="padding:10px 12px; border-radius:var(--radius-xs); background:rgba(27,94,74,0.12); font-size:0.8rem; margin-bottom:12px;">
+          <div class="role-banner role-banner--admin">
             <strong>Administrator Access:</strong> Approve/reject sellers &amp; products, manage users, monitor transactions, categories &amp; reports.
           </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
-            <div style="padding:12px; border-radius:var(--radius-sm); background:var(--color-bg); border:1px solid var(--color-border);">
-              <div style="font-size:0.75rem; color:var(--color-text-muted);">Pending Approvals</div>
-              <strong style="font-size:1.2rem;">${pendingCount}</strong>
+          <div class="acc-stats-grid">
+            <div class="acc-stat-box">
+              <div class="text-xs text-muted">Pending Approvals</div>
+              <strong class="acc-stat-val">${pendingCount}</strong>
             </div>
-            <div style="padding:12px; border-radius:var(--radius-sm); background:var(--color-bg); border:1px solid var(--color-border);">
-              <div style="font-size:0.75rem; color:var(--color-text-muted);">Total Revenue</div>
-              <strong style="font-size:1.1rem;">${formatETB(report?.totalRevenue || 0)}</strong>
+            <div class="acc-stat-box">
+              <div class="text-xs text-muted">Total Revenue</div>
+              <strong class="acc-stat-val">${formatETB(report?.totalRevenue || 0)}</strong>
             </div>
           </div>
           <button type="button" class="btn btn--primary btn--full" id="hc-acc-open-admin">Open Admin Console</button>
@@ -941,29 +932,17 @@ function openAccountModal(options = {}) {
 
       body.innerHTML = `
         <div>
-          ${quickRoleBar}
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:14px; margin-bottom:14px; border-bottom:1px solid var(--color-border);">
+          <div class="acc-header-row">
             <div>
               <span class="role-pill role-pill--${escapeHTML(user.role)}">${escapeHTML(roleLabel)}</span>
-              <h2 style="font-size:1.35rem; font-weight:700; margin-top:6px;">${escapeHTML(user.name)}</h2>
-              <p style="font-size:0.84rem; color:var(--color-text-muted);">${escapeHTML(user.email)}</p>
+              <h2 class="portal-title mt-6">${escapeHTML(user.name)}</h2>
+              <p class="text-sm text-muted">${escapeHTML(user.email)}</p>
             </div>
             <button type="button" class="btn btn--outline btn--sm" id="hc-demo-logout">Log Out</button>
           </div>
           ${rolePanelHTML}
         </div>
       `;
-
-      body.querySelectorAll('[data-quick-role]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const res = quickDemoLogin(btn.dataset.quickRole);
-          if (!res.ok) showToast(res.error, 'error');
-          else {
-            showToast(`Switched to ${ROLE_LABELS[res.user.role]} mode.`, 'success');
-            renderAccount();
-          }
-        });
-      });
 
       document.getElementById('hc-acc-open-seller')?.addEventListener('click', () => {
         closeModal('hc-account-modal');
@@ -985,30 +964,37 @@ function openAccountModal(options = {}) {
 
     body.innerHTML = `
       <div>
-        ${quickRoleBar}
-        <div style="padding:9px 12px; border-radius:var(--radius-xs); background:var(--color-bg); border:1px solid var(--color-border); font-size:0.78rem; color:var(--color-text-muted); margin-bottom:12px;">
-          <strong>Guest Visitor:</strong> You can browse products, search categories, and view details. Sign in or register as a Customer or Seller for full access.
-        </div>
+        ${
+          sellerOnly
+            ? `<h2 class="portal-title mb-12">Register as Seller</h2>`
+            : `
+          <div class="tabs">
+            <button type="button" class="tab-btn ${activeTab === 'login' ? 'is-active' : ''}" data-auth-tab="login">Sign In</button>
+            <button type="button" class="tab-btn ${activeTab === 'register' ? 'is-active' : ''}" data-auth-tab="register">Register</button>
+          </div>
+        `
+        }
 
-        <div class="tabs">
-          <button type="button" class="tab-btn ${activeTab === 'login' ? 'is-active' : ''}" data-auth-tab="login">Sign In</button>
-          <button type="button" class="tab-btn ${activeTab === 'register' ? 'is-active' : ''}" data-auth-tab="register">Register</button>
-        </div>
-
-        <form id="hc-auth-form" novalidate style="display:flex; flex-direction:column; gap:10px;">
+        <form id="hc-auth-form" novalidate class="flex-col">
           ${
             activeTab === 'register'
               ? `
-            <div class="field">
-              <label class="field__label" for="auth-role">Register As</label>
-              <select class="select" id="auth-role">
-                <option value="customer" ${registerRole === 'customer' ? 'selected' : ''}>Customer (Buyer)</option>
-                <option value="seller" ${registerRole === 'seller' ? 'selected' : ''}>Seller (Vendor)</option>
-              </select>
-            </div>
+            ${
+              sellerOnly
+                ? ''
+                : `
+              <div class="field">
+                <label class="field__label" for="auth-role">Register As</label>
+                <select class="select" id="auth-role">
+                  <option value="customer" ${registerRole === 'customer' ? 'selected' : ''}>Customer (Buyer)</option>
+                  <option value="seller" ${registerRole === 'seller' ? 'selected' : ''}>Seller (Vendor)</option>
+                </select>
+              </div>
+            `
+            }
             <div class="field">
               <label class="field__label" for="auth-name">Full Name</label>
-              <input class="input ${formErrors.name ? 'is-error' : ''}" id="auth-name" type="text" placeholder="e.g. Selamawit Tadesse">
+              <input class="input ${formErrors.name ? 'is-error' : ''}" id="auth-name" type="text">
               <span class="field__error">${escapeHTML(formErrors.name || '')}</span>
             </div>
             ${
@@ -1017,12 +1003,12 @@ function openAccountModal(options = {}) {
               <div class="portal-grid-2">
                 <div class="field">
                   <label class="field__label" for="auth-store">Store Name</label>
-                  <input class="input ${formErrors.storeName ? 'is-error' : ''}" id="auth-store" type="text" placeholder="e.g. Addis Looms">
+                  <input class="input ${formErrors.storeName ? 'is-error' : ''}" id="auth-store" type="text">
                   <span class="field__error">${escapeHTML(formErrors.storeName || '')}</span>
                 </div>
                 <div class="field">
                   <label class="field__label" for="auth-city">City</label>
-                  <input class="input" id="auth-city" type="text" value="Addis Ababa" placeholder="Addis Ababa">
+                  <input class="input" id="auth-city" type="text" value="Addis Ababa">
                 </div>
               </div>
             `
@@ -1030,47 +1016,32 @@ function openAccountModal(options = {}) {
             }
             <div class="field">
               <label class="field__label" for="auth-phone">Phone (Optional)</label>
-              <input class="input" id="auth-phone" type="tel" placeholder="0911 234 567">
+              <input class="input" id="auth-phone" type="tel">
             </div>
           `
-              : `
-            <p style="font-size:0.75rem; color:var(--color-text-muted);">
-              Demo logins: <code>customer@habeshacart.et</code> (Buyer@123) · <code>seller@habeshacart.et</code> (Seller@123) · <code>admin@habeshacart.et</code> (Admin@123)
-            </p>
-          `
+              : ''
           }
           <div class="field">
             <label class="field__label" for="auth-email">Email Address</label>
-            <input class="input ${formErrors.email ? 'is-error' : ''}" id="auth-email" type="email" placeholder="you@example.com">
+            <input class="input ${formErrors.email ? 'is-error' : ''}" id="auth-email" type="email">
             <span class="field__error">${escapeHTML(formErrors.email || '')}</span>
           </div>
           <div class="field">
             <label class="field__label" for="auth-pass">Password</label>
             <div class="password-wrap">
-              <input class="input ${formErrors.password ? 'is-error' : ''}" id="auth-pass" type="password" placeholder="At least 6 characters">
+              <input class="input ${formErrors.password ? 'is-error' : ''}" id="auth-pass" type="password">
               <button type="button" class="password-toggle" id="auth-pass-toggle" aria-label="Show password">
                 ${icon('eye', 16)}
               </button>
             </div>
             <span class="field__error">${escapeHTML(formErrors.password || '')}</span>
           </div>
-          <button type="submit" class="btn btn--primary btn--full" style="margin-top:4px;">
+          <button type="submit" class="btn btn--primary btn--full mt-4">
             ${activeTab === 'login' ? 'Sign In' : `Register as ${registerRole === 'seller' ? 'Seller' : 'Customer'}`}
           </button>
         </form>
       </div>
     `;
-
-    body.querySelectorAll('[data-quick-role]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const res = quickDemoLogin(btn.dataset.quickRole);
-        if (!res.ok) showToast(res.error, 'error');
-        else {
-          showToast(`Signed in as ${ROLE_LABELS[res.user.role]}.`, 'success');
-          renderAccount();
-        }
-      });
-    });
 
     body.querySelectorAll('[data-auth-tab]').forEach((tab) => {
       tab.addEventListener('click', () => {
@@ -1190,6 +1161,116 @@ function closeAllOverlays() {
   document.getElementById('hc-cart-drawer')?.classList.remove('is-open');
   document.getElementById('hc-mobile-nav')?.classList.remove('is-open');
   document.getElementById('hc-search-overlay')?.classList.remove('is-open');
+  closeAccountDropdown();
+}
+
+function closeAccountDropdown() {
+  const dd = document.getElementById('hc-account-dropdown');
+  const btn = document.getElementById('hc-account-open');
+  if (dd) {
+    dd.classList.remove('is-open');
+    dd.setAttribute('aria-hidden', 'true');
+  }
+  if (btn) {
+    btn.setAttribute('aria-expanded', 'false');
+  }
+}
+
+function renderAccountDropdown() {
+  const dd = document.getElementById('hc-account-dropdown');
+  if (!dd) return;
+  const user = getCurrentUser();
+  const wishlistUrl = resolvePageUrl('pages/wishlist.html');
+
+  if (!user.loggedIn) {
+    dd.innerHTML = `
+      <button type="button" class="account-dropdown__signin" data-dd-action="signin">Sign in</button>
+      <button type="button" class="account-dropdown__register" data-dd-action="register">Register</button>
+      <div class="account-dropdown__divider"></div>
+      <button type="button" class="account-dropdown__item" data-dd-action="orders">
+        ${icon('package', 16)} <span>My Orders</span>
+      </button>
+      <a href="${wishlistUrl}" class="account-dropdown__item" data-dd-close>
+        ${icon('heart', 16)} <span>Wish List</span>
+      </a>
+      <button type="button" class="account-dropdown__item" data-dd-action="bag">
+        ${icon('bag', 16)} <span>Shopping Bag</span>
+      </button>
+    `;
+    return;
+  }
+
+  const roleLabel = ROLE_LABELS[user.role] || 'Customer';
+  let roleLinks = '';
+  if (user.role === ROLES.CUSTOMER) {
+    roleLinks = `
+      <button type="button" class="account-dropdown__item" data-dd-action="account">
+        ${icon('package', 16)} <span>My Orders</span>
+      </button>
+      <a href="${wishlistUrl}" class="account-dropdown__item" data-dd-close>
+        ${icon('heart', 16)} <span>Wish List</span>
+      </a>
+      <button type="button" class="account-dropdown__item" data-dd-action="bag">
+        ${icon('bag', 16)} <span>Shopping Bag</span>
+      </button>
+    `;
+  } else if (user.role === ROLES.SELLER) {
+    roleLinks = `
+      <button type="button" class="account-dropdown__item" data-dd-action="seller-store">
+        ${icon('home', 16)} <span>My Store</span>
+      </button>
+      <button type="button" class="account-dropdown__item" data-dd-action="seller-products">
+        ${icon('package', 16)} <span>Products &amp; Upload</span>
+      </button>
+      <button type="button" class="account-dropdown__item" data-dd-action="seller-orders">
+        ${icon('truck', 16)} <span>Customer Orders</span>
+      </button>
+    `;
+  } else if (user.role === ROLES.ADMIN) {
+    roleLinks = `
+      <button type="button" class="account-dropdown__item" data-dd-action="admin-approvals">
+        ${icon('shield', 16)} <span>Seller &amp; Product Approvals</span>
+      </button>
+      <button type="button" class="account-dropdown__item" data-dd-action="admin-transactions">
+        ${icon('sliders', 16)} <span>Transactions &amp; Users</span>
+      </button>
+      <button type="button" class="account-dropdown__item" data-dd-action="admin-reports">
+        ${icon('sparkles', 16)} <span>Categories &amp; Reports</span>
+      </button>
+    `;
+  }
+
+  dd.innerHTML = `
+    <div class="account-dropdown__user">
+      <div>
+        <span class="role-pill role-pill--${escapeHTML(user.role)}">${escapeHTML(roleLabel)}</span>
+        <div class="account-dropdown__user-name">${escapeHTML(user.name)}</div>
+        <div class="account-dropdown__user-email">${escapeHTML(user.email)}</div>
+      </div>
+      <button type="button" class="btn btn--outline btn--sm" data-dd-action="logout">Sign out</button>
+    </div>
+    <div class="account-dropdown__divider"></div>
+    ${roleLinks}
+    <div class="account-dropdown__divider"></div>
+    <button type="button" class="account-dropdown__item account-dropdown__item--muted" data-dd-action="account">
+      ${icon('user', 16)} <span>My Account</span>
+    </button>
+  `;
+}
+
+function toggleAccountDropdown() {
+  const dd = document.getElementById('hc-account-dropdown');
+  const btn = document.getElementById('hc-account-open');
+  if (!dd || !btn) return;
+  const willOpen = !dd.classList.contains('is-open');
+  if (willOpen) {
+    renderAccountDropdown();
+    dd.classList.add('is-open');
+    dd.setAttribute('aria-hidden', 'false');
+    btn.setAttribute('aria-expanded', 'true');
+  } else {
+    closeAccountDropdown();
+  }
 }
 
 /* ==========================================================================
@@ -1269,7 +1350,7 @@ function initHeroShowcase() {
       swatchesEl.innerHTML = product.colors
         .map(
           (c) =>
-            `<span class="hero-showcase__swatch" style="background:${escapeHTML(c.hex)};" title="${escapeHTML(c.name)}"></span>`
+            `<span class="hero-showcase__swatch" data-bg="${escapeHTML(c.hex)}" title="${escapeHTML(c.name)}"></span>`
         )
         .join('');
     }
@@ -1452,11 +1533,11 @@ export function renderRecentlyViewedSection() {
 
   const items = getRecentlyViewedProducts().slice(0, 4);
   if (items.length === 0) {
-    section.style.display = 'none';
+    section.classList.add('is-hidden');
     return;
   }
 
-  section.style.display = 'block';
+  section.classList.remove('is-hidden');
   grid.innerHTML = items.map((p) => renderProductCard(p)).join('');
 }
 
@@ -1607,7 +1688,7 @@ function bindGlobalInteractions() {
         .slice(0, 6);
 
       if (matches.length === 0) {
-        searchResults.innerHTML = `<p style="font-size:0.88rem; color:var(--color-text-muted); padding:6px 0;">No products found for "${escapeHTML(q)}". Try "Kemis", "Coffee", or "Leather".</p>`;
+        searchResults.innerHTML = `<p class="text-sm text-muted mt-6 mb-6">No products found for "${escapeHTML(q)}". Try "Kemis", "Coffee", or "Leather".</p>`;
         return;
       }
 
@@ -1653,7 +1734,44 @@ function bindGlobalInteractions() {
 
   // Cart, Account & Role Workspace Triggers
   document.getElementById('hc-cart-open')?.addEventListener('click', openCartDrawer);
-  document.getElementById('hc-account-open')?.addEventListener('click', () => openAccountModal());
+  document.getElementById('hc-account-open')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleAccountDropdown();
+  });
+
+  document.getElementById('hc-account-dropdown')?.addEventListener('click', (e) => {
+    const actionBtn = e.target.closest('[data-dd-action]');
+    const closeLink = e.target.closest('[data-dd-close]');
+    if (closeLink) {
+      closeAccountDropdown();
+      return;
+    }
+    if (!actionBtn) return;
+    const action = actionBtn.dataset.ddAction;
+    closeAccountDropdown();
+
+    if (action === 'signin') openAccountModal({ tab: 'login' });
+    else if (action === 'register') openAccountModal({ tab: 'register', role: ROLES.CUSTOMER });
+    else if (action === 'orders') openAccountModal({ tab: 'login', role: ROLES.CUSTOMER });
+    else if (action === 'bag') openCartDrawer();
+    else if (action === 'account') openAccountModal();
+    else if (action === 'seller-store') openSellerPortal('store');
+    else if (action === 'seller-products') openSellerPortal('products');
+    else if (action === 'seller-orders') openSellerPortal('orders');
+    else if (action === 'admin-approvals') openAdminPortal('approvals');
+    else if (action === 'admin-transactions') openAdminPortal('transactions');
+    else if (action === 'admin-reports') openAdminPortal('reports');
+    else if (action === 'logout') {
+      logoutUser();
+      showToast('Signed out.', 'success');
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#hc-account-menu-wrap')) {
+      closeAccountDropdown();
+    }
+  });
 
   function openActivePortal() {
     const user = getCurrentUser();
@@ -1820,48 +1938,72 @@ function bindGlobalInteractions() {
     clearRecentlyViewed();
     showToast('Recently viewed history cleared.', 'success');
   });
+
+  // External image error fallback (replaces inline onerror attribute)
+  document.addEventListener(
+    'error',
+    (e) => {
+      const img = e.target;
+      if (img instanceof HTMLImageElement && img.matches('.media-frame img[data-media-img]')) {
+        img.classList.add('is-hidden');
+        img.nextElementSibling?.classList.remove('is-hidden');
+      }
+    },
+    true
+  );
+
+  // Hydrate dynamic data-bg and data-width attributes without inline style attributes
+  if (typeof MutationObserver !== 'undefined') {
+    const observer = new MutationObserver(() => applyDynamicVisuals(document));
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
 }
 
 function syncRoleHeaderUI() {
   const user = getCurrentUser();
-  const pill = document.getElementById('hc-role-pill');
+  const accBtn = document.getElementById('hc-account-open');
   const portalBtn = document.getElementById('hc-portal-btn');
   const mobilePortalBtn = document.getElementById('hc-mobile-portal-btn');
   const mobileAccBtn = document.getElementById('hc-mobile-account-btn');
 
-  if (pill) {
-    pill.className = `role-pill role-pill--${user.role}`;
-    pill.textContent = user.role === ROLES.ADMIN ? 'Admin' : ROLE_LABELS[user.role] || 'Guest';
+  if (accBtn) {
+    accBtn.classList.toggle('is-active', Boolean(user.loggedIn));
+    accBtn.setAttribute(
+      'title',
+      user.loggedIn ? `${user.name} (${ROLE_LABELS[user.role]})` : 'Sign in / Register'
+    );
   }
+
+  renderAccountDropdown();
 
   if (portalBtn) {
     if (user.role === ROLES.SELLER) {
-      portalBtn.style.display = 'inline-flex';
+      portalBtn.classList.remove('is-hidden');
       portalBtn.textContent = 'Seller Studio';
     } else if (user.role === ROLES.ADMIN) {
-      portalBtn.style.display = 'inline-flex';
+      portalBtn.classList.remove('is-hidden');
       portalBtn.textContent = 'Admin Console';
     } else {
-      portalBtn.style.display = 'none';
+      portalBtn.classList.add('is-hidden');
     }
   }
 
   if (mobilePortalBtn) {
     if (user.role === ROLES.SELLER) {
-      mobilePortalBtn.style.display = 'inline-flex';
+      mobilePortalBtn.classList.remove('is-hidden');
       mobilePortalBtn.textContent = 'Open Seller Studio';
     } else if (user.role === ROLES.ADMIN) {
-      mobilePortalBtn.style.display = 'inline-flex';
+      mobilePortalBtn.classList.remove('is-hidden');
       mobilePortalBtn.textContent = 'Open Admin Console';
     } else {
-      mobilePortalBtn.style.display = 'none';
+      mobilePortalBtn.classList.add('is-hidden');
     }
   }
 
   if (mobileAccBtn) {
     mobileAccBtn.textContent = user.loggedIn
       ? `${user.name} (${ROLE_LABELS[user.role]})`
-      : 'Sign In / Register (Guest)';
+      : 'Sign in / Register';
   }
 }
 
@@ -1904,6 +2046,7 @@ function bootstrap() {
 
   renderRecentlyViewedSection();
   renderCartDrawer();
+  applyDynamicVisuals(document);
   initScrollReveal();
 }
 

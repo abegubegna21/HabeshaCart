@@ -1,10 +1,7 @@
-/* ==========================================================================
-   HABESHACART — DESIGN SYSTEM & CORE STYLES
-   Apple/iPhone-inspired precision minimalism with subtle Ethiopian luxury accents
-   ========================================================================== */
+
 
 :root {
-  /* Brand & Surface Palette — Light Studio Mode */
+ 
   --color-primary: #0071E3;
   --color-primary-hover: #0077ED;
   --color-primary-soft: rgba(0, 113, 227, 0.1);
@@ -37,14 +34,14 @@
   --color-warning: #B86E00;
   --color-danger: #D93025;
 
-  /* Dark Showcase Surface Tokens (Pro Sections & Footer) */
+ 
   --color-pro-bg: #000000;
   --color-pro-surface: #161617;
   --color-pro-border: rgba(255, 255, 255, 0.14);
   --color-pro-text: #F5F5F7;
   --color-pro-muted: #A1A1A6;
 
-  /* Typography */
+ 
   --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
 
@@ -54,7 +51,7 @@
   --announcement-height: 34px;
   --mobile-tab-height: 64px;
 
-  /* Radii — Apple Curvature */
+  
   --radius-xs: 8px;
   --radius-sm: 12px;
   --radius-md: 18px;
@@ -62,13 +59,13 @@
   --radius-xl: 28px;
   --radius-pill: 980px;
 
-  /* Layered Diffused Shadows */
+ 
   --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.04);
   --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.08);
   --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.14);
 
-  /* Z-Index Layers */
+  
   --z-header: 100;
   --z-tabbar: 140;
   --z-overlay: 200;
@@ -112,7 +109,7 @@
   --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.72);
 }
 
-/* Reset & Base */
+
 *,
 *::before,
 *::after {

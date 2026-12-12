@@ -39,8 +39,8 @@
           <!-- Filter Sidebar -->
           <aside class="filter-sidebar" aria-label="Product filters">
             <div class="filter-sidebar__header">
-              <h2 style="font-size:1rem; font-weight:700;">Filters</h2>
-              <div style="display:flex; align-items:center; gap:6px;">
+              <h2 class="filter-heading-sm">Filters</h2>
+              <div class="flex-row gap-6">
                 <button type="button" class="btn btn--ghost btn--sm" data-clear-filters>Clear All</button>
                 <button type="button" class="btn btn--outline btn--sm mobile-filter-toggle" id="hc-mobile-filter-toggle" aria-expanded="false">Show</button>
               </div>
@@ -48,8 +48,8 @@
 
             <div class="filter-sidebar__body is-collapsed-mobile" id="hc-filter-sidebar-body">
               <div class="filter-group">
-                <label class="filter-group__title" for="hc-filter-search" style="display:block;">Search</label>
-                <input type="search" id="hc-filter-search" class="input" placeholder="Search products, sellers, cities...">
+                <label class="filter-group__title filter-search-label" for="hc-filter-search">Search</label>
+                <input type="search" id="hc-filter-search" class="input">
               </div>
 
               <div class="filter-group">
@@ -62,11 +62,11 @@
                 <div class="price-inputs">
                   <div class="field">
                     <label class="sr-only" for="hc-filter-min-price">Minimum price</label>
-                    <input type="number" id="hc-filter-min-price" class="input" placeholder="Min" min="0">
+                    <input type="number" id="hc-filter-min-price" class="input" min="0">
                   </div>
                   <div class="field">
                     <label class="sr-only" for="hc-filter-max-price">Maximum price</label>
-                    <input type="number" id="hc-filter-max-price" class="input" placeholder="Max" min="0">
+                    <input type="number" id="hc-filter-max-price" class="input" min="0">
                   </div>
                 </div>
               </div>
@@ -95,12 +95,12 @@
           <!-- Catalogue Results -->
           <div>
             <div class="shop-toolbar">
-              <div id="hc-result-count" style="font-size:0.9rem; color:var(--color-text-subtle);">
+              <div id="hc-result-count" class="shop-result-count">
                 Loading products...
               </div>
               <div class="shop-toolbar__controls">
                 <label for="hc-sort-select" class="sr-only">Sort products</label>
-                <select id="hc-sort-select" class="select" style="width:auto; min-width:190px;">
+                <select id="hc-sort-select" class="select shop-sort-select">
                   <option value="popularity">Sort: Most Popular</option>
                   <option value="price-asc">Price: Low to High</option>
                   <option value="price-desc">Price: High to Low</option>
@@ -129,7 +129,7 @@
     </section>
 
     <!-- Recently Viewed -->
-    <section class="section section--alt" id="hc-recent-section" style="display:none;">
+    <section class="section section--alt is-hidden" id="hc-recent-section">
       <div class="container">
         <div class="section__header">
           <div>

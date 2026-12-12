@@ -160,23 +160,23 @@ export function openCheckoutModal() {
 
     if (formState.step === 1) {
       return `
-        <form id="hc-checkout-form" novalidate style="display:flex; flex-direction:column; gap:14px;">
+        <form id="hc-checkout-form" novalidate class="flex-col gap-14">
           <div class="field">
             <label class="field__label" for="co-fullname">Full Name</label>
-            <input class="input ${formState.errors.fullName ? 'is-error' : ''}" id="co-fullname" type="text" value="${escapeHTML(formState.fullName)}" placeholder="e.g. Abebe Bikila" required>
+            <input class="input ${formState.errors.fullName ? 'is-error' : ''}" id="co-fullname" type="text" value="${escapeHTML(formState.fullName)}" required>
             <span class="field__error">${escapeHTML(formState.errors.fullName || '')}</span>
           </div>
           <div class="field">
             <label class="field__label" for="co-email">Email Address</label>
-            <input class="input ${formState.errors.email ? 'is-error' : ''}" id="co-email" type="email" value="${escapeHTML(formState.email)}" placeholder="name@example.com" required>
+            <input class="input ${formState.errors.email ? 'is-error' : ''}" id="co-email" type="email" value="${escapeHTML(formState.email)}" required>
             <span class="field__error">${escapeHTML(formState.errors.email || '')}</span>
           </div>
           <div class="field">
             <label class="field__label" for="co-phone">Ethiopian Phone Number</label>
-            <input class="input ${formState.errors.phone ? 'is-error' : ''}" id="co-phone" type="tel" value="${escapeHTML(formState.phone)}" placeholder="0911 234 567 or +251 911 234 567" required>
+            <input class="input ${formState.errors.phone ? 'is-error' : ''}" id="co-phone" type="tel" value="${escapeHTML(formState.phone)}" required>
             <span class="field__error">${escapeHTML(formState.errors.phone || '')}</span>
           </div>
-          <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px;">
+          <div class="flex-end mt-8">
             <button type="submit" class="btn btn--primary">Continue to Delivery ${icon('arrowRight', 16)}</button>
           </div>
         </form>
@@ -185,8 +185,8 @@ export function openCheckoutModal() {
 
     if (formState.step === 2) {
       return `
-        <form id="hc-checkout-form" novalidate style="display:flex; flex-direction:column; gap:14px;">
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:14px;">
+        <form id="hc-checkout-form" novalidate class="flex-col gap-14">
+          <div class="co-grid-auto gap-14">
             <div class="field">
               <label class="field__label" for="co-region">Region / City Admin</label>
               <select class="select ${formState.errors.region ? 'is-error' : ''}" id="co-region">
@@ -199,21 +199,21 @@ export function openCheckoutModal() {
             </div>
             <div class="field">
               <label class="field__label" for="co-city">City / Town</label>
-              <input class="input ${formState.errors.city ? 'is-error' : ''}" id="co-city" type="text" value="${escapeHTML(formState.city)}" placeholder="e.g. Addis Ababa, Hawassa">
+              <input class="input ${formState.errors.city ? 'is-error' : ''}" id="co-city" type="text" value="${escapeHTML(formState.city)}">
               <span class="field__error">${escapeHTML(formState.errors.city || '')}</span>
             </div>
           </div>
           <div class="field">
             <label class="field__label" for="co-subcity">Sub-City / Woreda</label>
-            <input class="input ${formState.errors.subCity ? 'is-error' : ''}" id="co-subcity" type="text" value="${escapeHTML(formState.subCity)}" placeholder="e.g. Bole, Kirkos, Yeka, Arada">
+            <input class="input ${formState.errors.subCity ? 'is-error' : ''}" id="co-subcity" type="text" value="${escapeHTML(formState.subCity)}">
             <span class="field__error">${escapeHTML(formState.errors.subCity || '')}</span>
           </div>
           <div class="field">
             <label class="field__label" for="co-street">Street Address / Landmark</label>
-            <input class="input ${formState.errors.street ? 'is-error' : ''}" id="co-street" type="text" value="${escapeHTML(formState.street)}" placeholder="e.g. Cameroon St, near Edna Mall, Building 4">
+            <input class="input ${formState.errors.street ? 'is-error' : ''}" id="co-street" type="text" value="${escapeHTML(formState.street)}">
             <span class="field__error">${escapeHTML(formState.errors.street || '')}</span>
           </div>
-          <div style="display:flex; justify-content:space-between; gap:10px; margin-top:8px;">
+          <div class="flex-between mt-8">
             <button type="button" class="btn btn--outline" id="co-prev">Back</button>
             <button type="submit" class="btn btn--primary">Continue to Payment ${icon('arrowRight', 16)}</button>
           </div>
@@ -224,21 +224,21 @@ export function openCheckoutModal() {
     if (formState.step === 3) {
       return `
         <form id="hc-checkout-form" novalidate>
-          <div style="padding:12px 14px; border-radius:var(--radius-sm); background:var(--color-secondary-soft); border:1px solid rgba(197,155,56,0.4); font-size:0.84rem; margin-bottom:16px;">
+          <div class="portal-notice mb-14">
             <strong>Frontend Demo Notice:</strong> No real payment is processed on this site. Payment selections below simulate a commercial Ethiopian checkout experience.
           </div>
           ${PAYMENT_METHODS.map(
             (pm) => `
             <label class="payment-option ${formState.payment === pm.id ? 'is-selected' : ''}">
-              <input type="radio" name="co-payment" value="${pm.id}" ${formState.payment === pm.id ? 'checked' : ''} style="margin-top:4px; accent-color:var(--color-primary);">
+              <input type="radio" name="co-payment" value="${pm.id}" ${formState.payment === pm.id ? 'checked' : ''} class="co-payment-radio">
               <div>
-                <div style="font-weight:600; font-size:0.94rem;">${escapeHTML(pm.name)}</div>
-                <div style="font-size:0.82rem; color:var(--color-text-muted); margin-top:2px;">${escapeHTML(pm.desc)}</div>
+                <div class="fw-600 text-lg">${escapeHTML(pm.name)}</div>
+                <div class="text-sm text-muted mt-4">${escapeHTML(pm.desc)}</div>
               </div>
             </label>
           `
           ).join('')}
-          <div style="display:flex; justify-content:space-between; gap:10px; margin-top:18px;">
+          <div class="flex-between mt-18">
             <button type="button" class="btn btn--outline" id="co-prev">Back</button>
             <button type="submit" class="btn btn--primary">Review Order ${icon('arrowRight', 16)}</button>
           </div>
@@ -256,66 +256,66 @@ export function openCheckoutModal() {
     );
 
     return `
-      <div style="display:grid; gap:16px;">
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
-          <div style="padding:14px; border:1px solid var(--color-border); border-radius:var(--radius-sm); background:var(--color-bg);">
-            <div style="font-size:0.74rem; text-transform:uppercase; color:var(--color-text-muted); font-weight:600;">Customer &amp; Delivery</div>
-            <p style="font-weight:600; margin-top:6px;">${escapeHTML(formState.fullName)}</p>
-            <p style="font-size:0.84rem; color:var(--color-text-subtle);">${escapeHTML(formState.phone)} · ${escapeHTML(formState.email)}</p>
-            <p style="font-size:0.84rem; color:var(--color-text-subtle); margin-top:4px;">${escapeHTML(formState.street)}, ${escapeHTML(formState.subCity)}, ${escapeHTML(formState.city)}, ${escapeHTML(formState.region)}</p>
+      <div class="co-grid-gap">
+        <div class="co-grid-review">
+          <div class="co-box">
+            <div class="co-eyebrow fw-600">Customer &amp; Delivery</div>
+            <p class="fw-600 mt-6">${escapeHTML(formState.fullName)}</p>
+            <p class="text-sm text-subtle">${escapeHTML(formState.phone)} · ${escapeHTML(formState.email)}</p>
+            <p class="text-sm text-subtle mt-4">${escapeHTML(formState.street)}, ${escapeHTML(formState.subCity)}, ${escapeHTML(formState.city)}, ${escapeHTML(formState.region)}</p>
           </div>
-          <div style="padding:14px; border:1px solid var(--color-border); border-radius:var(--radius-sm); background:var(--color-bg);">
-            <div style="font-size:0.74rem; text-transform:uppercase; color:var(--color-text-muted); font-weight:600;">Payment Method (Demo)</div>
-            <p style="font-weight:600; margin-top:6px;">${escapeHTML(selectedMethod?.name || '')}</p>
-            <p style="font-size:0.82rem; color:var(--color-text-muted); margin-top:4px;">Simulated order placement only — no real charge.</p>
+          <div class="co-box">
+            <div class="co-eyebrow fw-600">Payment Method (Demo)</div>
+            <p class="fw-600 mt-6">${escapeHTML(selectedMethod?.name || '')}</p>
+            <p class="text-xs text-muted mt-4">Simulated order placement only — no real charge.</p>
           </div>
         </div>
 
-        <div style="border:1px solid var(--color-border); border-radius:var(--radius-sm); padding:14px;">
-          <div style="font-weight:600; margin-bottom:10px;">Order Items (${currentSummary.itemCount})</div>
-          <div style="display:flex; flex-direction:column; gap:8px;">
+        <div class="co-items-box">
+          <div class="fw-600 mb-10">Order Items (${currentSummary.itemCount})</div>
+          <div class="co-items-list">
             ${currentSummary.items
               .map(
                 (item) => `
-              <div style="display:flex; justify-content:space-between; font-size:0.88rem; gap:10px;">
+              <div class="flex-between">
                 <span>${escapeHTML(item.product.name)} × ${item.quantity} ${
                   item.color || item.size
-                    ? `<small style="color:var(--color-text-muted);">(${escapeHTML([item.color, item.size].filter(Boolean).join(', '))})</small>`
+                    ? `<small class="text-muted">(${escapeHTML([item.color, item.size].filter(Boolean).join(', '))})</small>`
                     : ''
                 }</span>
-                <strong style="flex-shrink:0;">${formatETB(item.lineTotal)}</strong>
+                <strong class="co-item-price">${formatETB(item.lineTotal)}</strong>
               </div>
             `
               )
               .join('')}
           </div>
-          <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--color-border); display:flex; flex-direction:column; gap:6px; font-size:0.9rem;">
-            <div style="display:flex; justify-content:space-between;">
-              <span style="color:var(--color-text-muted);">Subtotal</span>
+          <div class="co-summary-rows">
+            <div class="flex-between">
+              <span class="text-muted">Subtotal</span>
               <span>${formatETB(currentSummary.subtotal)}</span>
             </div>
             ${
               currentSummary.discountAmount > 0
                 ? `
-              <div style="display:flex; justify-content:space-between; color:var(--color-success);">
+              <div class="flex-between text-success">
                 <span>Promo (${escapeHTML(currentSummary.promoCode)})</span>
                 <strong>-${formatETB(currentSummary.discountAmount)}</strong>
               </div>
             `
                 : ''
             }
-            <div style="display:flex; justify-content:space-between;">
-              <span style="color:var(--color-text-muted);">Delivery Fee (${escapeHTML(formState.region)})</span>
+            <div class="flex-between">
+              <span class="text-muted">Delivery Fee (${escapeHTML(formState.region)})</span>
               <span>${deliveryFee === 0 ? 'Free' : formatETB(deliveryFee)}</span>
             </div>
-            <div style="display:flex; justify-content:space-between; font-size:1.08rem; padding-top:6px; border-top:1px solid var(--color-border);">
+            <div class="co-total-row">
               <strong>Total</strong>
-              <strong style="color:var(--color-primary);">${formatETB(finalTotal)}</strong>
+              <strong class="text-primary">${formatETB(finalTotal)}</strong>
             </div>
           </div>
         </div>
 
-        <div style="display:flex; justify-content:space-between; gap:10px;">
+        <div class="flex-between">
           <button type="button" class="btn btn--outline" id="co-prev">Back</button>
           <button type="button" class="btn btn--primary" id="co-place-order">
             ${icon('check', 16)} Place Demo Order
@@ -329,7 +329,7 @@ export function openCheckoutModal() {
     content.innerHTML = `
       <div>
         <span class="badge badge--gold">Frontend Checkout Simulation</span>
-        <h2 style="font-size:1.6rem; font-weight:700; margin-top:8px;">Complete Your Order</h2>
+        <h2 class="co-heading">Complete Your Order</h2>
         ${renderStepper()}
         ${renderStepBody()}
       </div>
@@ -413,14 +413,14 @@ export function openCheckoutModal() {
       showToast(`Demo order ${orderId} confirmed!`, 'success');
 
       content.innerHTML = `
-        <div class="empty-state" style="border-style:solid;">
-          <div class="empty-state__icon" style="background:var(--color-primary); color:#FFFFFF;">${icon('check', 28)}</div>
-          <span class="badge badge--gold" style="margin-bottom:10px;">Frontend Simulation Complete</span>
+        <div class="empty-state empty-state--solid">
+          <div class="empty-state__icon empty-state__icon--success">${icon('check', 28)}</div>
+          <span class="badge badge--gold mb-10">Frontend Simulation Complete</span>
           <h2 class="empty-state__title">Thank you, ${escapeHTML(formState.fullName)}!</h2>
           <p class="empty-state__desc">
             Your simulated HabeshaCart order <strong>${orderId}</strong> for <strong>${formatETB(finalTotal)}</strong> has been recorded in your local demo order history. No real payment was charged.
           </p>
-          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <div class="flex-center">
             <button type="button" class="btn btn--primary" id="co-done-close">Done</button>
           </div>
         </div>

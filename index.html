@@ -78,7 +78,7 @@
               </div>
               <div class="hero-showcase__stage-footer">
                 <div class="hero-showcase__dots" id="hc-hero-dots" aria-label="Showcase slides"></div>
-                <div style="display:flex; gap:8px; align-items:center;">
+                <div class="flex-row gap-8">
                   <button type="button" class="btn btn--outline btn--sm" id="hc-hero-quick-view">
                     Quick View
                   </button>
@@ -192,8 +192,7 @@
       <div class="container">
         <div class="flash-deals-banner">
           <div>
-            <span class="badge badge--gold"
-              style="background:rgba(217,176,78,0.18); color:#F5F5F7; margin-bottom:10px;">Limited Time Offer</span>
+            <span class="badge badge--gold badge--banner-gold">Limited Time Offer</span>
             <h2 class="flash-deals-banner__title">Addis Flash Deals</h2>
             <p class="flash-deals-banner__sub">Save on limited-stock artisan pieces and electronics before the timer
               resets.</p>
@@ -218,7 +217,7 @@
     </section>
 
     <!-- Recently Viewed Section -->
-    <section class="section section--alt" id="hc-recent-section" style="display:none;">
+    <section class="section section--alt is-hidden" id="hc-recent-section">
       <div class="container">
         <div class="section__header">
           <div>
@@ -235,17 +234,16 @@
     <section class="section reveal-on-scroll">
       <div class="container">
         <div class="bento-grid">
-          <div class="bento-card bento-span-12"
-            style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div class="bento-card bento-span-12 flex-col">
             <div>
               <span class="section__eyebrow">Ethiopian Commerce Identity</span>
               <h2 class="section__title">Built for Local Makers &amp; Modern Shoppers</h2>
-              <p style="color:var(--color-text-muted); margin-top:12px; max-width:560px;">
+              <p class="bento-copy-lead">
                 HabeshaCart bridges traditional Ethiopian craftsmanship with international e-commerce clarity —
                 transparent Birr pricing, verified regional sellers, and thoughtful product comparison.
               </p>
             </div>
-            <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:24px;">
+            <div class="flex-wrap-actions">
               <a href="./pages/about.html" class="btn btn--ink">Our Story</a>
               <a href="./pages/contact.html" class="btn btn--outline">Partner With Us</a>
             </div>

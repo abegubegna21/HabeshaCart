@@ -67,14 +67,14 @@ export function initShopPage(renderProductCardFn) {
     categoryListEl.innerHTML = `
       <label class="filter-radio">
         <span><input type="radio" name="filter-category" value="all" ${state.category === 'all' ? 'checked' : ''}>All Categories</span>
-        <span style="color:var(--color-text-muted); font-size:0.78rem;">${totalProds}</span>
+        <span class="text-muted text-xs">${totalProds}</span>
       </label>
       ${cats
         .map(
           (cat) => `
           <label class="filter-radio">
             <span><input type="radio" name="filter-category" value="${escapeHTML(cat.slug)}" ${state.category === cat.slug ? 'checked' : ''}>${escapeHTML(cat.name)}</span>
-            <span style="color:var(--color-text-muted); font-size:0.78rem;">${counts[cat.slug] || 0}</span>
+            <span class="text-muted text-xs">${counts[cat.slug] || 0}</span>
           </label>
         `
         )
@@ -200,10 +200,10 @@ export function initShopPage(renderProductCardFn) {
       .map(
         () => `
         <div class="skeleton-card">
-          <div class="skeleton-box" style="aspect-ratio:4/5; width:100%; margin-bottom:12px;"></div>
-          <div class="skeleton-box" style="height:14px; width:45%; margin-bottom:8px;"></div>
-          <div class="skeleton-box" style="height:18px; width:85%; margin-bottom:10px;"></div>
-          <div class="skeleton-box" style="height:34px; width:100%;"></div>
+          <div class="skeleton-box skeleton-box--media"></div>
+          <div class="skeleton-box skeleton-box--meta"></div>
+          <div class="skeleton-box skeleton-box--title"></div>
+          <div class="skeleton-box skeleton-box--btn"></div>
         </div>
       `
       )

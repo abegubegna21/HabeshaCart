@@ -126,15 +126,24 @@ export function renderMediaFrame({
   const src = image.startsWith('http') ? image : `${getBasePath()}${image}`;
   return `
     <div class="media-frame ${frameClass} ${fitClass}">
-      <img src="${escapeHTML(src)}" alt="${safeAlt}" loading="lazy"
-           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-      <div class="media-placeholder" style="display:none;">
+      <img src="${escapeHTML(src)}" alt="${safeAlt}" loading="lazy" data-media-img>
+      <div class="media-placeholder is-hidden">
         <div class="media-placeholder__icon">${icon(iconName, 22)}</div>
         <span class="media-placeholder__label">${safeLabel}</span>
         <span class="media-placeholder__hint">${escapeHTML(hint)}</span>
       </div>
     </div>
   `;
+}
+
+export function applyDynamicVisuals(root = document) {
+  if (!root || typeof root.querySelectorAll !== 'function') return;
+  root.querySelectorAll('[data-bg]').forEach((el) => {
+    el.style.backgroundColor = el.dataset.bg || '';
+  });
+  root.querySelectorAll('[data-width]').forEach((el) => {
+    el.style.width = el.dataset.width || '';
+  });
 }
 
 export function showToast(message, type = 'success', duration = 3400) {

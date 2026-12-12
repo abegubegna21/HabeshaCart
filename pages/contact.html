@@ -31,45 +31,45 @@
     </section>
 
     <section class="section">
-      <div class="container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:32px; align-items:start;">
+      <div class="container contact-grid">
         <!-- Contact Form -->
-        <div style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:26px;">
-          <h2 style="font-family:var(--font-display); font-size:1.5rem; margin-bottom:6px;">Send Us a Message</h2>
-          <p style="font-size:0.86rem; color:var(--color-text-muted); margin-bottom:18px;">
+        <div class="surface-card">
+          <h2 class="contact-heading">Send Us a Message</h2>
+          <p class="text-sm text-muted mb-18">
             Frontend demonstration form — validates your input locally and displays confirmation.
           </p>
 
-          <form id="hc-contact-form" novalidate style="display:flex; flex-direction:column; gap:14px;">
+          <form id="hc-contact-form" novalidate class="flex-col gap-14">
             <div class="field">
               <label class="field__label" for="ct-name">Full Name</label>
-              <input class="input" id="ct-name" type="text" placeholder="Your full name">
+              <input class="input" id="ct-name" type="text">
               <span class="field__error" id="ct-name-err"></span>
             </div>
             <div class="field">
               <label class="field__label" for="ct-email">Email Address</label>
-              <input class="input" id="ct-email" type="email" placeholder="you@example.com">
+              <input class="input" id="ct-email" type="email">
               <span class="field__error" id="ct-email-err"></span>
             </div>
             <div class="field">
               <label class="field__label" for="ct-subject">Subject</label>
-              <input class="input" id="ct-subject" type="text" placeholder="Order inquiry, seller onboarding, etc.">
+              <input class="input" id="ct-subject" type="text">
               <span class="field__error" id="ct-subject-err"></span>
             </div>
             <div class="field">
               <label class="field__label" for="ct-message">Message</label>
-              <textarea class="textarea" id="ct-message" rows="4" placeholder="How can our team assist you?"></textarea>
+              <textarea class="textarea" id="ct-message" rows="4"></textarea>
               <span class="field__error" id="ct-message-err"></span>
             </div>
             <button type="submit" class="btn btn--primary">Send Message</button>
-            <p id="hc-contact-feedback" style="font-size:0.86rem; min-height:20px;" aria-live="polite"></p>
+            <p id="hc-contact-feedback" class="contact-feedback" aria-live="polite"></p>
           </form>
         </div>
 
         <!-- Support Details & FAQ -->
-        <div style="display:flex; flex-direction:column; gap:20px;">
-          <div style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:24px;">
-            <h2 style="font-family:var(--font-display); font-size:1.35rem; margin-bottom:14px;">Addis Ababa Support Desk</h2>
-            <div style="display:flex; flex-direction:column; gap:12px; font-size:0.92rem; color:var(--color-text-subtle);">
+        <div class="flex-col gap-20">
+          <div class="surface-card">
+            <h2 class="contact-heading">Addis Ababa Support Desk</h2>
+            <div class="contact-details-list">
               <div><strong>Address:</strong> Bole Medhanialem, Cameroon St, Addis Ababa, Ethiopia</div>
               <div><strong>Phone:</strong> +251 11 667 8900 / +251 91 100 4500</div>
               <div><strong>Email:</strong> support@habeshacart.et</div>
@@ -78,7 +78,7 @@
           </div>
 
           <div>
-            <h2 style="font-family:var(--font-display); font-size:1.35rem; margin-bottom:12px;">Frequently Asked Questions</h2>
+            <h2 class="contact-heading">Frequently Asked Questions</h2>
 
             <div class="accordion-item is-open">
               <button type="button" class="accordion-trigger" aria-expanded="true">

@@ -75,7 +75,7 @@ export function renderWishlistPage(openProductModalFn) {
     .filter(Boolean);
 
   if (actionsBar) {
-    actionsBar.style.display = products.length > 0 ? 'flex' : 'none';
+    actionsBar.classList.toggle('is-hidden', products.length === 0);
   }
 
   if (products.length === 0) {
@@ -103,7 +103,7 @@ export function renderWishlistPage(openProductModalFn) {
                     ${icon('trash', 15)}
                   </button>
                 </div>
-                <button type="button" style="width:100%; display:block;" data-open-product="${product.id}" aria-label="View ${escapeHTML(product.name)}">
+                <button type="button" class="btn-block-media" data-open-product="${product.id}" aria-label="View ${escapeHTML(product.name)}">
                   ${renderMediaFrame({
                     image: product.image,
                     alt: product.name,
@@ -243,10 +243,10 @@ export function renderCompareModalBody() {
   }
 
   body.innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+    <div class="flex-between mb-12">
       <div>
-        <h2 style="font-family:var(--font-display); font-size:1.45rem;">Product Comparison</h2>
-        <p style="font-size:0.86rem; color:var(--color-text-muted);">Comparing ${products.length} of ${MAX_COMPARE_ITEMS} maximum products</p>
+        <h2 class="font-display-h2 m-0">Product Comparison</h2>
+        <p class="text-sm text-muted">Comparing ${products.length} of ${MAX_COMPARE_ITEMS} maximum products</p>
       </div>
       <button type="button" class="btn btn--outline btn--sm" id="hc-clear-compare-modal">Clear All</button>
     </div>
@@ -259,14 +259,14 @@ export function renderCompareModalBody() {
               .map((p) => {
                 const cat = getCategoryBySlug(p.category);
                 return `
-                  <td style="min-width:190px;">
-                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:10px;">
-                      <strong style="font-size:0.94rem;">${escapeHTML(p.name)}</strong>
-                      <button type="button" class="icon-btn" style="width:28px;height:28px;" data-compare-remove="${p.id}" aria-label="Remove ${escapeHTML(p.name)}">
+                  <td class="compare-col-cell">
+                    <div class="flex-between mb-10">
+                      <strong class="text-lg">${escapeHTML(p.name)}</strong>
+                      <button type="button" class="icon-btn icon-btn--sm" data-compare-remove="${p.id}" aria-label="Remove ${escapeHTML(p.name)}">
                         ${icon('x', 15)}
                       </button>
                     </div>
-                    <div style="max-width:120px;">
+                    <div class="compare-thumb">
                       ${renderMediaFrame({
                         image: p.image,
                         alt: p.name,
@@ -287,9 +287,9 @@ export function renderCompareModalBody() {
             <th>Price</th>
             ${products
               .map(
-                (p) => `<td><strong style="color:var(--color-primary);">${formatETB(p.price)}</strong>${
+                (p) => `<td><strong class="text-primary">${formatETB(p.price)}</strong>${
                   p.previousPrice
-                    ? `<div style="font-size:0.78rem; color:var(--color-text-muted); text-decoration:line-through;">${formatETB(p.previousPrice)}</div>`
+                    ? `<div class="text-xs text-muted line-through">${formatETB(p.previousPrice)}</div>`
                     : ''
                 }</td>`
               )
@@ -306,14 +306,14 @@ export function renderCompareModalBody() {
             ${products
               .map(
                 (p) =>
-                  `<td><div style="display:flex; align-items:center; gap:6px;">${renderStars(p.rating)} <span>${p.rating} (${p.reviewCount})</span></div></td>`
+                  `<td><div class="flex-row gap-6">${renderStars(p.rating)} <span>${p.rating} (${p.reviewCount})</span></div></td>`
               )
               .join('')}
           </tr>
           <tr>
             <th>Seller</th>
             ${products
-              .map((p) => `<td>${escapeHTML(p.seller)}<br><small style="color:var(--color-text-muted);">${escapeHTML(p.originCity)}</small></td>`)
+              .map((p) => `<td>${escapeHTML(p.seller)}<br><small class="text-muted">${escapeHTML(p.originCity)}</small></td>`)
               .join('')}
           </tr>
           <tr>
@@ -331,7 +331,7 @@ export function renderCompareModalBody() {
             ${products
               .map(
                 (p) =>
-                  `<td><ul style="display:flex; flex-direction:column; gap:4px; font-size:0.82rem;">${p.features
+                  `<td><ul class="compare-features">${p.features
                     .map((f) => `<li>• ${escapeHTML(f)}</li>`)
                     .join('')}</ul></td>`
               )

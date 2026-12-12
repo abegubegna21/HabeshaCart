@@ -1,7 +1,4 @@
-/* ==========================================================================
-   HABESHACART — RESPONSIVE & IPHONE-FIRST ADAPTIVE BREAKPOINTS
-   Desktop -> Laptop -> Tablet -> iPhone/Mobile (zero horizontal overflow)
-   ========================================================================== */
+
 
 @media (max-width: 1120px) {
   .categories-grid,

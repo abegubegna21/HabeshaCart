@@ -215,14 +215,14 @@ export function renderCartDrawer() {
   });
 
   if (clearHeaderBtn) {
-    clearHeaderBtn.style.display = summary.items.length > 0 ? 'inline-flex' : 'none';
+    clearHeaderBtn.classList.toggle('is-hidden', summary.items.length === 0);
   }
 
   if (!bodyEl || !footerEl) return;
 
   if (summary.items.length === 0) {
     bodyEl.innerHTML = `
-      <div class="empty-state" style="margin-top: 24px;">
+      <div class="empty-state mt-24">
         <div class="empty-state__icon">${icon('bag', 24)}</div>
         <h3 class="empty-state__title">Your bag is empty</h3>
         <p class="empty-state__desc">Discover handcrafted Ethiopian goods, electronics, and everyday essentials from local sellers.</p>
@@ -243,7 +243,7 @@ export function renderCartDrawer() {
         }
       </div>
       <div class="delivery-threshold__bar" role="progressbar" aria-valuenow="${summary.progressPct}" aria-valuemin="0" aria-valuemax="100">
-        <div class="delivery-threshold__fill" style="width:${summary.progressPct}%"></div>
+        <div class="delivery-threshold__fill" data-width="${summary.progressPct}%"></div>
       </div>
     </div>
   `;
@@ -265,9 +265,9 @@ export function renderCartDrawer() {
             })}
           </div>
           <div>
-            <div style="display:flex; justify-content:space-between; gap:8px;">
+            <div class="flex-between gap-8">
               <button type="button" class="cart-item__title" data-cart-inspect="${product.id}">${escapeHTML(product.name)}</button>
-              <button type="button" class="icon-btn" style="width:28px;height:28px;flex-shrink:0;" data-cart-remove="${escapeHTML(key)}" aria-label="Remove ${escapeHTML(product.name)}">
+              <button type="button" class="icon-btn icon-btn--sm" data-cart-remove="${escapeHTML(key)}" aria-label="Remove ${escapeHTML(product.name)}">
                 ${icon('trash', 15)}
               </button>
             </div>
@@ -279,7 +279,7 @@ export function renderCartDrawer() {
                 <span>${quantity}</span>
                 <button type="button" data-cart-inc="${escapeHTML(key)}" aria-label="Increase quantity">+</button>
               </div>
-              <strong style="color:var(--color-text); font-size:0.94rem;">${formatETB(lineTotal)}</strong>
+              <strong class="text-lg">${formatETB(lineTotal)}</strong>
             </div>
           </div>
         </article>
@@ -293,45 +293,45 @@ export function renderCartDrawer() {
     ${
       summary.promoCode
         ? `
-      <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 12px; border-radius:var(--radius-pill); background:var(--color-primary-soft); color:var(--color-primary); font-size:0.8rem; font-weight:600; margin-bottom:12px;">
+      <div class="cart-promo-pill">
         <span>Code ${escapeHTML(summary.promoCode)} applied</span>
-        <button type="button" id="hc-remove-promo" aria-label="Remove promo code" style="font-weight:700;">Remove</button>
+        <button type="button" id="hc-remove-promo" aria-label="Remove promo code" class="cart-promo-remove">Remove</button>
       </div>
     `
         : `
       <form class="promo-form" id="hc-promo-form">
         <label for="hc-promo-input" class="sr-only">Promo code</label>
-        <input type="text" id="hc-promo-input" class="input" placeholder="Promo code (try ETHIO10)">
+        <input type="text" id="hc-promo-input" class="input">
         <button type="submit" class="btn btn--outline btn--sm">Apply</button>
       </form>
     `
     }
 
-    <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:14px; font-size:0.88rem;">
-      <div style="display:flex; justify-content:space-between;">
-        <span style="color:var(--color-text-muted);">Subtotal</span>
+    <div class="cart-summary-rows">
+      <div class="flex-between">
+        <span class="text-muted">Subtotal</span>
         <strong>${formatETB(summary.subtotal)}</strong>
       </div>
       ${
         summary.discountAmount > 0
           ? `
-        <div style="display:flex; justify-content:space-between; color:var(--color-success);">
+        <div class="flex-between text-success">
           <span>Promo (${escapeHTML(summary.promoCode)})</span>
           <strong>-${formatETB(summary.discountAmount)}</strong>
         </div>
       `
           : ''
       }
-      <div style="display:flex; justify-content:space-between;">
-        <span style="color:var(--color-text-muted);">Estimated Delivery</span>
+      <div class="flex-between">
+        <span class="text-muted">Estimated Delivery</span>
         <strong>${summary.deliveryFee === 0 ? 'Free' : formatETB(summary.deliveryFee)}</strong>
       </div>
-      <div style="display:flex; justify-content:space-between; padding-top:8px; border-top:1px solid var(--color-border); font-size:1.05rem;">
+      <div class="cart-summary-total">
         <strong>Total</strong>
-        <strong style="color:var(--color-primary);">${formatETB(summary.total)}</strong>
+        <strong class="text-primary">${formatETB(summary.total)}</strong>
       </div>
     </div>
-    <div style="display:flex; flex-direction:column; gap:8px;">
+    <div class="flex-col gap-8">
       <button type="button" class="btn btn--primary btn--full" id="hc-proceed-checkout">
         Proceed to Checkout ${icon('arrowRight', 16)}
       </button>

@@ -96,11 +96,11 @@ export function openSellerPortal(initialTab = 'store') {
               <div class="portal-grid-2">
                 <div class="field">
                   <label class="field__label" for="ss-name">Store Name</label>
-                  <input class="input" id="ss-name" type="text" value="${escapeHTML(store?.name || '')}" placeholder="e.g. Addis Heritage Crafts" required>
+                  <input class="input" id="ss-name" type="text" value="${escapeHTML(store?.name || '')}" required>
                 </div>
                 <div class="field">
                   <label class="field__label" for="ss-city">Origin City</label>
-                  <input class="input" id="ss-city" type="text" value="${escapeHTML(store?.originCity || 'Addis Ababa')}" placeholder="e.g. Addis Ababa, Hawassa" required>
+                  <input class="input" id="ss-city" type="text" value="${escapeHTML(store?.originCity || 'Addis Ababa')}" required>
                 </div>
               </div>
               <div class="field">
@@ -116,7 +116,7 @@ export function openSellerPortal(initialTab = 'store') {
               </div>
               <div class="field">
                 <label class="field__label" for="ss-desc">Store Description</label>
-                <textarea class="textarea" id="ss-desc" rows="2" placeholder="Describe what your store makes or sells...">${escapeHTML(store?.description || '')}</textarea>
+                <textarea class="textarea" id="ss-desc" rows="2">${escapeHTML(store?.description || '')}</textarea>
               </div>
               ${
                 store?.status === 'pending'
@@ -142,7 +142,7 @@ export function openSellerPortal(initialTab = 'store') {
                   <div class="portal-grid-2">
                     <div class="field">
                       <label class="field__label" for="sp-name">Product Name</label>
-                      <input class="input" id="sp-name" type="text" placeholder="e.g. Handwoven Netela Scarf" required>
+                      <input class="input" id="sp-name" type="text" required>
                     </div>
                     <div class="field">
                       <label class="field__label" for="sp-cat">Category</label>
@@ -156,11 +156,11 @@ export function openSellerPortal(initialTab = 'store') {
                   <div class="portal-grid-3">
                     <div class="field">
                       <label class="field__label" for="sp-price">Price (ETB)</label>
-                      <input class="input" id="sp-price" type="number" min="1" placeholder="2500" required>
+                      <input class="input" id="sp-price" type="number" min="1" required>
                     </div>
                     <div class="field">
                       <label class="field__label" for="sp-prev">Old Price (Optional)</label>
-                      <input class="input" id="sp-prev" type="number" min="1" placeholder="3000">
+                      <input class="input" id="sp-prev" type="number" min="1">
                     </div>
                     <div class="field">
                       <label class="field__label" for="sp-stock">Stock Quantity</label>
@@ -169,7 +169,7 @@ export function openSellerPortal(initialTab = 'store') {
                   </div>
                   <div class="field">
                     <label class="field__label" for="sp-desc">One-Line Description</label>
-                    <input class="input" id="sp-desc" type="text" placeholder="Short summary shown on product cards" required>
+                    <input class="input" id="sp-desc" type="text" required>
                   </div>
                   <div class="portal-grid-2">
                     <div class="field">
@@ -178,7 +178,7 @@ export function openSellerPortal(initialTab = 'store') {
                     </div>
                     <div class="field">
                       <label class="field__label" for="sp-img-path">Or Existing Image Path / URL</label>
-                      <input class="input" id="sp-img-path" type="text" value="assets/images/products/habesha-kemis-2.jpg" placeholder="assets/images/products/...">
+                      <input class="input" id="sp-img-path" type="text" value="assets/images/products/habesha-kemis-2.jpg">
                     </div>
                   </div>
                   <div>
@@ -189,12 +189,12 @@ export function openSellerPortal(initialTab = 'store') {
               }
             </div>
 
-            <div class="portal-section" style="margin-top:18px;">
+            <div class="portal-section mt-18">
               <h3 class="portal-section__title">Manage Store Inventory, Prices &amp; Stock</h3>
               <div class="portal-list">
                 ${
                   myProducts.length === 0
-                    ? `<p style="font-size:0.86rem; color:var(--color-text-muted);">No products in your store yet.</p>`
+                    ? `<p class="text-sm text-muted">No products in your store yet.</p>`
                     : myProducts
                         .map(
                           (p) => `
@@ -209,11 +209,11 @@ export function openSellerPortal(initialTab = 'store') {
                       })}
                     </div>
                     <div class="portal-row__main">
-                      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                      <div class="flex-row gap-8">
                         <strong>${escapeHTML(p.name)}</strong>
                         ${statusBadge(p.status)}
                       </div>
-                      <p style="font-size:0.78rem; color:var(--color-text-muted);">${escapeHTML(p.description)}</p>
+                      <p class="text-xs text-muted">${escapeHTML(p.description)}</p>
                     </div>
                     <div class="portal-row__controls">
                       <label class="portal-inline-field">
@@ -241,21 +241,21 @@ export function openSellerPortal(initialTab = 'store') {
               <div class="portal-list">
                 ${
                   myOrders.length === 0
-                    ? `<p style="font-size:0.86rem; color:var(--color-text-muted);">No customer orders for your store yet.</p>`
+                    ? `<p class="text-sm text-muted">No customer orders for your store yet.</p>`
                     : myOrders
                         .map(
                           (ord) => `
                   <div class="portal-row">
                     <div class="portal-row__main">
-                      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                      <div class="flex-row gap-8">
                         <strong>${escapeHTML(ord.orderId)}</strong>
                         ${statusBadge(ord.status)}
-                        <span style="font-weight:700; color:var(--color-primary);">${formatETB(ord.total)}</span>
+                        <span class="fw-700 text-primary">${formatETB(ord.total)}</span>
                       </div>
-                      <p style="font-size:0.8rem; color:var(--color-text-muted); margin-top:2px;">
+                      <p class="text-xs text-muted mt-4">
                         Buyer: ${escapeHTML(ord.buyerName || 'Customer')} · ${escapeHTML(ord.city || '')} · ${escapeHTML(ord.date)}
                       </p>
-                      <p style="font-size:0.78rem; color:var(--color-text-subtle); margin-top:4px;">
+                      <p class="text-xs text-subtle mt-4">
                         ${(ord.items || []).map((it) => `${escapeHTML(it.name)} × ${it.quantity}`).join(', ')}
                       </p>
                     </div>
@@ -434,11 +434,11 @@ export function openAdminPortal(initialTab = 'approvals') {
                     (s) => `
                   <div class="portal-row">
                     <div class="portal-row__main">
-                      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                      <div class="flex-row gap-8">
                         <strong>${escapeHTML(s.name)}</strong>
                         ${statusBadge(s.status)}
                       </div>
-                      <p style="font-size:0.79rem; color:var(--color-text-muted);">
+                      <p class="text-xs text-muted">
                         Owner: ${escapeHTML(s.ownerEmail)} · ${escapeHTML(s.originCity)}
                       </p>
                     </div>
@@ -453,12 +453,12 @@ export function openAdminPortal(initialTab = 'approvals') {
               </div>
             </div>
 
-            <div class="portal-section" style="margin-top:18px;">
+            <div class="portal-section mt-18">
               <h3 class="portal-section__title">Product Approvals (${pendingProducts.length} Pending)</h3>
               <div class="portal-list">
                 ${
                   pendingProducts.length === 0
-                    ? `<p style="font-size:0.85rem; color:var(--color-text-muted);">No pending seller product uploads. Sellers can upload products in Seller Studio to test moderation.</p>`
+                    ? `<p class="text-sm text-muted">No pending seller product uploads. Sellers can upload products in Seller Studio to test moderation.</p>`
                     : pendingProducts
                         .map(
                           (p) => `
@@ -472,11 +472,11 @@ export function openAdminPortal(initialTab = 'approvals') {
                       })}
                     </div>
                     <div class="portal-row__main">
-                      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                      <div class="flex-row gap-8">
                         <strong>${escapeHTML(p.name)}</strong>
                         ${statusBadge(p.status)}
                       </div>
-                      <p style="font-size:0.79rem; color:var(--color-text-muted);">
+                      <p class="text-xs text-muted">
                         ${escapeHTML(p.seller)} · ${formatETB(p.price)} · Stock: ${p.stock}
                       </p>
                     </div>
@@ -502,17 +502,17 @@ export function openAdminPortal(initialTab = 'approvals') {
                     (u) => `
                   <div class="portal-row">
                     <div class="portal-row__main">
-                      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                      <div class="flex-row gap-8">
                         <strong>${escapeHTML(u.name)}</strong>
                         <span class="badge">${escapeHTML(u.role.toUpperCase())}</span>
                         ${statusBadge(u.status)}
                       </div>
-                      <p style="font-size:0.79rem; color:var(--color-text-muted);">${escapeHTML(u.email)} · ${escapeHTML(u.phone || '')}</p>
+                      <p class="text-xs text-muted">${escapeHTML(u.email)} · ${escapeHTML(u.phone || '')}</p>
                     </div>
                     <div class="portal-row__controls">
                       ${
                         u.id === user.id
-                          ? `<span style="font-size:0.78rem; color:var(--color-text-muted);">Current Session</span>`
+                          ? `<span class="text-xs text-muted">Current Session</span>`
                           : u.status === 'suspended'
                           ? `<button type="button" class="btn btn--primary btn--sm" data-user-status="${u.id}" data-next="active">Activate</button>`
                           : `<button type="button" class="btn btn--outline btn--sm" data-user-status="${u.id}" data-next="suspended">Suspend</button>`
@@ -535,15 +535,15 @@ export function openAdminPortal(initialTab = 'approvals') {
                     (ord) => `
                   <div class="portal-row">
                     <div class="portal-row__main">
-                      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                      <div class="flex-row gap-8">
                         <strong>${escapeHTML(ord.orderId)}</strong>
                         ${statusBadge(ord.status)}
-                        <span style="font-weight:700; color:var(--color-primary);">${formatETB(ord.total)}</span>
+                        <span class="fw-700 text-primary">${formatETB(ord.total)}</span>
                       </div>
-                      <p style="font-size:0.79rem; color:var(--color-text-muted);">
+                      <p class="text-xs text-muted">
                         ${escapeHTML(ord.buyerName || 'Customer')} (${escapeHTML(ord.buyerEmail || 'demo')}) · ${escapeHTML(ord.paymentMethod)} · ${escapeHTML(ord.date)}
                       </p>
-                      <p style="font-size:0.76rem; color:var(--color-text-subtle);">
+                      <p class="text-xs text-subtle">
                         ${(ord.items || []).map((it) => `${escapeHTML(it.name)} × ${it.quantity}`).join(', ')}
                       </p>
                     </div>
@@ -582,12 +582,12 @@ export function openAdminPortal(initialTab = 'approvals') {
               </div>
             </div>
 
-            <div class="portal-section" style="margin-top:16px;">
+            <div class="portal-section mt-16">
               <h3 class="portal-section__title">Manage Categories</h3>
-              <form id="hc-admin-cat-form" class="portal-form" style="margin-bottom:12px;">
+              <form id="hc-admin-cat-form" class="portal-form mb-12">
                 <div class="portal-grid-3">
-                  <input class="input" id="ac-name" type="text" placeholder="New category name" required>
-                  <input class="input" id="ac-desc" type="text" placeholder="Short description">
+                  <input class="input" id="ac-name" type="text" required>
+                  <input class="input" id="ac-desc" type="text">
                   <button type="submit" class="btn btn--primary btn--sm">Add Category</button>
                 </div>
               </form>
@@ -600,7 +600,7 @@ export function openAdminPortal(initialTab = 'approvals') {
                   <div class="portal-row">
                     <div class="portal-row__main">
                       <strong>${escapeHTML(c.name)}</strong>
-                      <span style="font-size:0.78rem; color:var(--color-text-muted); margin-left:8px;">${itemCount} live products</span>
+                      <span class="text-xs text-muted ml-8">${itemCount} live products</span>
                     </div>
                     <div class="portal-row__controls">
                       <button type="button" class="btn btn--ghost btn--sm" data-del-cat="${escapeHTML(c.slug)}" ${itemCount > 0 ? 'disabled title="Category has active products"' : ''}>
